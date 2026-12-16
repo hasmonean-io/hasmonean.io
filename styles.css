@@ -1,0 +1,287 @@
+@font-face {
+  font-family: "Outfit";
+  src: url("fonts/outfit-400.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Outfit";
+  src: url("fonts/outfit-500.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Open Sans";
+  src: url("fonts/open-sans.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+:root {
+  --background: #f6f5f1;
+  --text: #242720;
+  --muted: #74776e;
+  --border: #dadcd3;
+  --surface: #fff;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  padding: 40px;
+  background: var(--background);
+  color: var(--text);
+  font: 400 14px/1.5 "Outfit", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+/* Header */
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  display: block;
+  width: 260px;
+  height: auto;
+}
+
+.status {
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+}
+
+/* Main content */
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  width: 85%;
+}
+
+h1 {
+  font-size: 68px;
+  font-weight: 400;
+  line-height: 1.04;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+
+.description {
+  color: var(--muted);
+  font-size: 18px;
+  text-wrap: pretty;
+}
+
+.description p + p {
+  margin-top: 20px;
+}
+
+.signup-intro,
+.faq h2 {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* The product photo only appears on tablet and mobile */
+.product-image {
+  display: none;
+  width: 100%;
+  height: 500px;
+  border-radius: 6px;
+  object-fit: cover;
+}
+
+/* Signup form */
+
+.signup {
+  width: 100%;
+  max-width: 400px;
+  min-height: 200px;
+  margin: 0 auto;
+  padding: 20px 20px 17px;
+  border-radius: 4px;
+  background: #f5f3ef;
+  color: #000;
+  font-family: "Open Sans", Arial, Helvetica, sans-serif;
+}
+
+.signup input {
+  display: block;
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  background: #fff;
+  color: #333;
+  font: inherit;
+}
+
+.signup input::placeholder {
+  color: #333;
+  opacity: 1;
+}
+
+.signup input[aria-invalid="true"] {
+  border-color: red;
+}
+
+.signup-error {
+  margin-top: 8px;
+  color: #c00;
+  font-size: 12px;
+}
+
+.signup-note {
+  margin: 20px 0 15px;
+  font-size: 12px;
+  line-height: 22px;
+}
+
+.signup button {
+  display: block;
+  width: 100%;
+  padding: 10px;
+  border: 0;
+  border-radius: 4px;
+  background: #21231d;
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.signup button:hover {
+  background: #141513;
+}
+
+.signup button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.signup-success h3 {
+  margin-bottom: 10px;
+  font-size: 30px;
+  font-weight: 400;
+}
+
+/* FAQ */
+
+.faq details {
+  padding: 0 8px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.faq summary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 0 15px;
+  font-weight: 500;
+  list-style: none;
+  cursor: pointer;
+  user-select: none;
+}
+
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq summary::after {
+  content: "Show";
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.faq details[open] summary::after {
+  content: "Hide";
+}
+
+.faq details p {
+  padding-bottom: 16px;
+  color: var(--muted);
+  font-size: 13px;
+  text-wrap: pretty;
+}
+
+/* Footer */
+
+.footer {
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 11px;
+  text-wrap: pretty;
+}
+
+/* Tablet */
+@media (max-width: 1199.98px) {
+  body {
+    padding: 32px;
+  }
+
+  .content {
+    width: 100%;
+  }
+
+  h1 {
+    font-size: 64px;
+  }
+
+  .product-image {
+    display: block;
+  }
+}
+
+/* Mobile */
+@media (max-width: 809.98px) {
+  body {
+    padding: 24px;
+  }
+
+  .header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  h1 {
+    font-size: 48px;
+  }
+
+  .product-image {
+    height: 360px;
+  }
+}
+
+/* Small phones */
+@media (max-width: 448px) {
+  .signup-note {
+    line-height: 18px;
+  }
+}
