@@ -11,9 +11,9 @@
   font-display: swap;
 }
 @font-face {
-  font-family: "Open Sans";
-  src: url("fonts/open-sans.woff2") format("woff2");
-  font-weight: 400 700;
+  font-family: "Newsreader";
+  src: url("fonts/newsreader.woff2") format("woff2");
+  font-weight: 400 600;
   font-display: swap;
 }
 
@@ -186,14 +186,29 @@ body {
   display: flex;
   flex-direction: column;
   gap: 28px;
-  width: 85%;
+}
+
+/* On desktop the text sits in a narrower column, centred under the device */
+@media (min-width: 1200px) {
+  .content {
+    align-self: center;
+    align-items: center;
+    width: 85%;
+    text-align: center;
+  }
+
+  .faq {
+    width: 100%;
+    text-align: left;
+  }
 }
 
 h1 {
+  font-family: "Newsreader", Georgia, serif;
   font-size: 68px;
   font-weight: 400;
-  line-height: 1.04;
-  letter-spacing: -0.045em;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
   text-wrap: balance;
 }
 
@@ -217,30 +232,35 @@ h1 {
 
 .signup {
   width: 100%;
-  max-width: 400px;
-  min-height: 200px;
-  margin: 0 auto;
-  padding: 20px 20px 17px;
-  border-radius: 4px;
-  background: #f5f3ef;
-  color: #000;
-  font-family: "Open Sans", Arial, Helvetica, sans-serif;
+  max-width: 520px;
+}
+
+.signup-row {
+  display: flex;
+  gap: 8px;
 }
 
 .signup input {
-  display: block;
-  width: 100%;
-  padding: 10px;
-  border: 1px solid #ccc;
-  border-radius: 4px;
-  background: #fff;
-  color: #333;
+  flex: 1;
+  min-width: 0;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--text);
   font: inherit;
+  font-size: 15px;
 }
 
 .signup input::placeholder {
-  color: #333;
+  color: var(--muted);
   opacity: 1;
+}
+
+.signup input:focus {
+  border-color: var(--text);
+  outline: none;
+  box-shadow: 0 0 0 3px rgb(36 39 32 / 10%);
 }
 
 .signup input[aria-invalid="true"] {
@@ -254,21 +274,21 @@ h1 {
 }
 
 .signup-note {
-  margin: 20px 0 15px;
+  margin-top: 10px;
+  color: var(--muted);
   font-size: 12px;
-  line-height: 22px;
 }
 
 .signup button {
-  display: block;
-  width: 100%;
-  padding: 10px;
+  flex: none;
+  padding: 12px 20px;
   border: 0;
-  border-radius: 4px;
-  background: #21231d;
-  color: #fff;
+  border-radius: 6px;
+  background: var(--text);
+  color: var(--surface);
   font: inherit;
-  font-weight: 700;
+  font-size: 15px;
+  font-weight: 500;
   cursor: pointer;
 }
 
@@ -281,10 +301,22 @@ h1 {
   cursor: default;
 }
 
+.signup-success {
+  padding: 16px 18px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+}
+
 .signup-success h3 {
-  margin-bottom: 10px;
-  font-size: 30px;
+  margin-bottom: 4px;
+  font-family: "Newsreader", Georgia, serif;
+  font-size: 24px;
   font-weight: 400;
+}
+
+.signup-success p {
+  color: var(--muted);
 }
 
 /* FAQ */
@@ -332,6 +364,9 @@ h1 {
 /* Footer */
 
 .footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px 24px;
   padding-top: 20px;
   border-top: 1px solid var(--border);
   color: var(--muted);
@@ -339,14 +374,21 @@ h1 {
   text-wrap: pretty;
 }
 
+a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--border);
+  text-underline-offset: 2px;
+}
+
+a:hover {
+  text-decoration-color: currentColor;
+}
+
 /* Tablet */
 @media (max-width: 1199.98px) {
   body {
     padding: 32px;
-  }
-
-  .content {
-    width: 100%;
   }
 
   h1 {
@@ -369,11 +411,9 @@ h1 {
   h1 {
     font-size: 48px;
   }
-}
 
-/* Small phones */
-@media (max-width: 448px) {
-  .signup-note {
-    line-height: 18px;
+  .signup-row,
+  .footer {
+    flex-direction: column;
   }
 }

@@ -3,14 +3,21 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Hasmonean | Introducing the Panel</title>
+    <title>Hasmonean | Introducing the Hebrew Panel</title>
     <meta name="description" content="An e-paper display for displaying your Hebrew calendar.">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Hasmonean | Introducing the Panel">
+    <meta property="og:title" content="Hasmonean | Introducing the Hebrew Panel">
     <meta property="og:description" content="An e-paper display for displaying your Hebrew calendar.">
-    <link rel="icon" href="images/icon.png">
+    <meta property="og:url" content="https://hasmonean.io/">
+    <meta property="og:image" content="https://hasmonean.io/images/share.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The Hebrew Panel, a white e-paper display showing the Hebrew date, zmanim and daily learning">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="images/favicon.png">
     <link rel="apple-touch-icon" href="images/icon.png">
     <link rel="preload" href="fonts/outfit-400.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="styles.css">
     <script src="script.js" defer></script>
     <script src="device.js" defer></script>
@@ -26,7 +33,7 @@
         <div class="device" id="device">
           <div class="device-front">
             <div class="device-screen">
-              <img src="https://terminus.hasmonean.io/api/public/screens/MkcO64atuk_sJWaxmYbfJg" width="800" height="480" alt="The Panel's screen showing today's Hebrew date, zmanim and daily learning for Tel Aviv">
+              <img src="https://terminus.hasmonean.io/api/public/screens/MkcO64atuk_sJWaxmYbfJg" width="800" height="480" alt="The Hebrew Panel's screen showing today's Hebrew date, zmanim and daily learning for Tel Aviv">
             </div>
             <div class="device-lip">
               <img class="device-logo" src="images/logo.png" width="780" height="95" alt="hasmonean.io">
@@ -34,27 +41,29 @@
           </div>
         </div>
         <div class="device-shadow" aria-hidden="true"></div>
-        <p class="device-caption">This screen is live. The Panel is a work in progress.</p>
+        <p class="device-caption">This screen is live. The Hebrew Panel is a work in progress.</p>
       </div>
 
       <main class="content">
-        <h1>Introducing the Panel</h1>
+        <h1>Introducing the Hebrew Panel</h1>
 
         <div class="description">
-          <p>An e-paper display for displaying your Hebrew calendar. The Hasmonean Panel enables you to keep up to date with every holiday, candle lighting time, daily learning, yahrzeit, and more, all on a silent device that only needs to be charged every ~6 months.</p>
+          <p>An e-paper display for displaying your Hebrew calendar. The Hebrew Panel enables you to keep up to date with every holiday, candle lighting time, daily learning, yahrzeit, and more, all on a silent device that only needs to be charged every ~6 months.</p>
           <p>No apps, no notifications, no browser, no lights, and no touch screen. Just the information needed to enhance your Jewish life.</p>
         </div>
 
-        <p class="signup-intro">Subscribe below to find out when the Panel is available.</p>
+        <p class="signup-intro">Subscribe below to find out when the Hebrew Panel is available.</p>
 
         <div class="signup">
           <form id="signup-form" action="https://assets.mailerlite.com/jsonp/2773543/forms/203365114826458258/subscribe" method="post">
-            <input type="email" name="fields[email]" placeholder="Email" aria-label="Email" aria-describedby="signup-error" autocomplete="email" required>
+            <div class="signup-row">
+              <input type="email" name="fields[email]" placeholder="Your email" aria-label="Email" aria-describedby="signup-error" autocomplete="email" required>
+              <button type="submit">Get launch updates</button>
+            </div>
             <p class="signup-error" id="signup-error" role="alert" hidden></p>
             <p class="signup-note">Informational updates only. We will never send spam to your email.&nbsp;You can unsubscribe anytime.</p>
             <input type="hidden" name="ml-submit" value="1">
             <input type="hidden" name="anticsrf" value="true">
-            <button type="submit">Get launch updates</button>
           </form>
           <div class="signup-success" id="signup-success" tabindex="-1" hidden>
             <h3>Thank you!</h3>
@@ -65,52 +74,52 @@
         <section class="faq">
           <h2>Frequently asked questions</h2>
           <details>
-            <summary>What does the Panel display?</summary>
-            <p>The Panel displays your Hebrew calendar, daily learning, zmanim, candle lighting times, daf yomi, sefirat haomer, yahrzeits, and more.</p>
+            <summary>What does the Hebrew Panel display?</summary>
+            <p>The Hebrew Panel displays your Hebrew calendar, daily learning, zmanim, candle lighting times, daf yomi, sefirat haomer, yahrzeits, and more.</p>
           </details>
           <details>
             <summary>How often will I need to charge it?</summary>
-            <p>Every ~6 months. The Panel uses an e-paper display and is ultra-low power.</p>
+            <p>Every ~6 months. The Hebrew Panel uses an e-paper display and is ultra-low power.</p>
           </details>
           <details>
             <summary>How do I charge it?</summary>
-            <p>The Panel is charged with USB-C. The device will alert you when it's low on battery and needs to be charged. Then it's dismounted briefly and plugged in to a charger. It will be fully charged in a few hours.</p>
+            <p>The Hebrew Panel is charged with USB-C. The device will alert you when it's low on battery and needs to be charged. Then it's dismounted briefly and plugged in to a charger. It will be fully charged in a few hours.</p>
           </details>
           <details>
             <summary>Can I use it on Shabbat?</summary>
-            <p>Yes. The Panel does not emit any light or sound, and all buttons are concealed on the back. It can be left on for Shabbat and Yom Tov. It will enter a special "quiet mode" during these times, where less information is displayed than during the week.</p>
+            <p>Yes. The Hebrew Panel does not emit any light or sound, and all buttons are concealed on the back. It can be left on for Shabbat and Yom Tov. It will enter a special "quiet mode" during these times, where less information is displayed than during the week.</p>
           </details>
           <details>
             <summary>Is there a subscription?</summary>
-            <p>There is no subscription, and all basic features will be available for free forever. Optional premium features may be available for a small monthly fee, in order to make the Panel even more enriching for Jewish life.</p>
+            <p>There is no subscription, and all basic features will be available for free forever. Optional premium features may be available for a small monthly fee, in order to make the Hebrew Panel even more enriching for Jewish life.</p>
           </details>
           <details>
             <summary>Is my language supported?</summary>
-            <p>The Panel supports English, Hebrew, and French.</p>
+            <p>The Hebrew Panel supports English, Hebrew, and French.</p>
           </details>
           <details>
             <summary>Does it need to be plugged in?</summary>
-            <p>No. The Panel is battery powered and does not have a power cord. It is only ever plugged in to charge.</p>
+            <p>No. The Hebrew Panel is battery powered and does not have a power cord. It is only ever plugged in to charge.</p>
           </details>
           <details>
             <summary>Does it need Wi-Fi?</summary>
-            <p>Yes. The Panel needs to be connected to a Wi-Fi network to receive updates.</p>
+            <p>Yes. The Hebrew Panel needs to be connected to a Wi-Fi network to receive updates.</p>
           </details>
           <details>
             <summary>Where do I put it?</summary>
-            <p>The Panel includes a mounting socket and a kickstand. You can put it on the wall in your living room or kitchen, or you can stand it up on your desk. It's fully portable and does not need to be plugged in to an outlet, so you can put it anywhere with a Wi-Fi connection.</p>
+            <p>The Hebrew Panel includes a mounting socket and a kickstand. You can put it on the wall in your living room or kitchen, or you can stand it up on your desk. It's fully portable and does not need to be plugged in to an outlet, so you can put it anywhere with a Wi-Fi connection.</p>
           </details>
           <details>
             <summary>Can this device ever be bricked?</summary>
-            <p>If we can no longer support the Panel, your device can be easily flashed with open-source firmware to make it a generic internet-enabled ePaper display.</p>
+            <p>If we can no longer support the Hebrew Panel, your device can be easily flashed with open-source firmware to make it a generic internet-enabled ePaper display.</p>
           </details>
           <details>
             <summary>Can I put this in my shul or yeshiva?</summary>
-            <p>For individual devices, yes. For bulk orders, an Organization license and feature set will be available, pending demand. You can reach out to contact@hasmonean.io for inquiries.</p>
+            <p>For individual devices, yes. For bulk orders, an Organization license and feature set will be available, pending demand. You can reach out to <a href="mailto:contact@hasmonean.io">contact@hasmonean.io</a> for inquiries.</p>
           </details>
           <details>
             <summary>Is this AI?</summary>
-            <p>The Panel is a real device that is in active development, with working prototypes. The screen shown above is live from our servers.</p>
+            <p>The Hebrew Panel is a real device that is in active development, with working prototypes. The screen shown above is live from our servers.</p>
           </details>
           <details>
             <summary>Who makes this?</summary>
@@ -118,13 +127,14 @@
           </details>
           <details>
             <summary>How can I get in touch or ask questions?</summary>
-            <p>You can reach out to contact@hasmonean.io</p>
+            <p>You can reach out to <a href="mailto:contact@hasmonean.io">contact@hasmonean.io</a>.</p>
           </details>
         </section>
       </main>
 
       <footer class="footer">
         <p>Product is still in development and may differ from how it's pictured above.</p>
+        <p>Developed in Israel · <a href="mailto:contact@hasmonean.io">contact@hasmonean.io</a></p>
       </footer>
     </div>
   </body>
