@@ -61,7 +61,7 @@ body {
 
 .logo {
   display: block;
-  width: 260px;
+  width: 160px;
   height: auto;
 }
 
@@ -69,6 +69,108 @@ body {
   color: var(--muted);
   font-size: 11px;
   letter-spacing: 0.08em;
+}
+
+/* Hero device */
+
+.hero {
+  --tilt-x: 0deg;
+  --tilt-y: 0deg;
+  position: relative;
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 16px 0 8px;
+  perspective: 1800px;
+}
+
+.device {
+  --width: min(640px, 100cqi);
+  --radius: calc(var(--width) * 0.034);
+  --depth: calc(var(--width) * 0.05);
+  position: relative;
+  width: var(--width);
+  transform: rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
+  transform-style: preserve-3d;
+}
+
+/* The front face sets the size; the layers behind it give the body its depth */
+.device-front,
+.device-layer {
+  border-radius: var(--radius);
+}
+
+.device-front {
+  position: relative;
+  padding: 5.5% 5.5% 0;
+  background: linear-gradient(160deg, #fff 0%, #f7f6f3 55%, #eeede8 100%);
+  /* A faint outline keeps the white frame distinct from the light page */
+  box-shadow: 0 0 0 1px rgb(36 39 32 / 7%), inset 0 1px 0 #fff, inset 0 -1px 0 rgb(0 0 0 / 5%);
+}
+
+/* A soft sheen that slides across the plastic as the device turns */
+.device-front::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(circle at var(--glare-x, 30%) var(--glare-y, 20%), rgb(255 255 255 / 55%), transparent 55%);
+  mix-blend-mode: soft-light;
+  pointer-events: none;
+}
+
+.device-layer {
+  position: absolute;
+  inset: 0;
+}
+
+/* The back layer casts the shadow, so it reads as an object in front of the wall */
+.device-back {
+  box-shadow:
+    0 2px 4px rgb(36 39 32 / 6%),
+    0 14px 28px -6px rgb(36 39 32 / 16%),
+    0 40px 70px -20px rgb(36 39 32 / 22%);
+}
+
+.device-screen {
+  overflow: hidden;
+  border-radius: 2px;
+  background: #ebeae4;
+  box-shadow: 0 0 0 1px #d9d7d0, inset 0 1px 4px rgb(0 0 0 / 22%);
+}
+
+/* Multiply lets the white of the image take on the paper tone of e-ink */
+.device-screen img {
+  display: block;
+  width: 100%;
+  height: auto;
+  mix-blend-mode: multiply;
+  opacity: 0.92;
+}
+
+.device-lip {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  /* Padding percentages follow the width, so the lip keeps its proportions */
+  padding: 3.2% 0;
+}
+
+.device-logo {
+  display: block;
+  width: 23%;
+  height: auto;
+}
+
+.device-shadow {
+  width: calc(min(640px, 100cqi) * 0.86);
+  height: 26px;
+  margin-top: 18px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(36 39 32 / 22%), transparent);
+  filter: blur(6px);
+  transform: translateX(calc(var(--tilt-y) * -1.4)) scaleX(calc(1 - var(--tilt-x) / 90deg));
 }
 
 /* Main content */
