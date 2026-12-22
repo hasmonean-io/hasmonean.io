@@ -173,6 +173,13 @@ body {
   transform: translateX(calc(var(--tilt-y) * -1.4)) scaleX(calc(1 - var(--tilt-x) / 90deg));
 }
 
+.device-caption {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 12px;
+  text-align: center;
+}
+
 /* Main content */
 
 .content {
@@ -204,15 +211,6 @@ h1 {
 .faq h2 {
   font-size: 14px;
   font-weight: 500;
-}
-
-/* The product photo only appears on tablet and mobile */
-.product-image {
-  display: none;
-  width: 100%;
-  height: 500px;
-  border-radius: 6px;
-  object-fit: cover;
 }
 
 /* Signup form */
@@ -354,10 +352,6 @@ h1 {
   h1 {
     font-size: 64px;
   }
-
-  .product-image {
-    display: block;
-  }
 }
 
 /* Mobile */
@@ -374,10 +368,6 @@ h1 {
 
   h1 {
     font-size: 48px;
-  }
-
-  .product-image {
-    height: 360px;
   }
 }
 
